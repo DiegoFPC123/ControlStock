@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InventarioPro - Gestión de Inventario</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Pantalla de Login -->
+    <div id="login-screen" class="screen active">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="logo">
+                    <i class="fas fa-boxes"></i>
+                </div>
+                <h1>InventarioPro</h1>
+                <p>Gestión simple y eficiente para tu microempresa</p>
+            </div>
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <input type="text" id="username" placeholder="Correo electrónico o usuario" required>
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="password" placeholder="Contraseña" required>
+                    <i class="fas fa-lock"></i>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <span>Iniciar Sesión</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+            <p class="login-footer">
+                Puedes ingresar cualquier credencial para probar la aplicación
+            </p>
+        </div>
+        <div class="login-background"></div>
+    </div>
+
+    <!-- Dashboard Principal -->
+    <div id="dashboard-screen" class="screen">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-small">
+                    <i class="fas fa-boxes"></i>
+                </div>
+                <span class="brand-name">InventarioPro</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item active" data-screen="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </li>
+                <li class="nav-item" data-screen="inventory">
+                    <i class="fas fa-list"></i>
+                    <span>Inventario</span>
+                </li>
+                <li class="nav-item" data-screen="add-product">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Agregar Producto</span>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <button id="logout-btn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Cerrar Sesión</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <span class="user-name">Usuario</span>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                <h2 class="page-title">Dashboard</h2>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="total-products">0</h3>
+                            <p>Total Productos</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon yellow">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="low-stock-count">0</h3>
+                            <p>Stock Bajo</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fas fa-plus-square"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="recent-products">0</h3>
+                            <p>Agregados Recientemente</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-section">
+                    <h3>Productos Recientes</h3>
+                    <div class="recent-products-list" id="recent-products-list">
+                        <!-- Productos recientes se insertan aquí -->
+                    </div>
+                </div>
+
+                <div class="low-stock-section">
+                    <h3>Alertas de Stock Bajo</h3>
+                    <div class="low-stock-list" id="low-stock-list">
+                        <!-- Alertas de stock bajo -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Pantalla de Inventario -->
+    <div id="inventory-screen" class="screen">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-small">
+                    <i class="fas fa-boxes"></i>
+                </div>
+                <span class="brand-name">InventarioPro</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item" data-screen="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </li>
+                <li class="nav-item active" data-screen="inventory">
+                    <i class="fas fa-list"></i>
+                    <span>Inventario</span>
+                </li>
+                <li class="nav-item" data-screen="add-product">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Agregar Producto</span>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <button id="logout-btn-inv" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Cerrar Sesión</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="mobile-menu-btn" id="mobile-menu-btn-inv">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <h1 class="page-title">Inventario</h1>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <span class="user-name">Usuario</span>
+                </div>
+            </header>
+
+            <div class="inventory-content">
+                <div class="inventory-controls">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-input" placeholder="Buscar producto...">
+                    </div>
+                    <button class="btn-primary" id="add-product-btn">
+                        <i class="fas fa-plus"></i>
+                        <span>Agregar Producto</span>
+                    </button>
+                </div>
+
+                <div class="inventory-table-container">
+                    <table class="inventory-table">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Categoría</th>
+                                <th>Cantidad</th>
+                                <th>Precio</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-tbody">
+                            <!-- Filas de productos se insertan aquí -->
+                        </tbody>
+                    </table>
+                    <div class="empty-state" id="empty-inventory">
+                        <i class="fas fa-box-open"></i>
+                        <p>No hay productos registrados</p>
+                        <button class="btn-secondary" id="add-first-product">
+                            <i class="fas fa-plus"></i>
+                            Agregar Primer Producto
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Pantalla Agregar/Editar Producto -->
+    <div id="add-product-screen" class="screen">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-small">
+                    <i class="fas fa-boxes"></i>
+                </div>
+                <span class="brand-name">InventarioPro</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item" data-screen="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </li>
+                <li class="nav-item" data-screen="inventory">
+                    <i class="fas fa-list"></i>
+                    <span>Inventario</span>
+                </li>
+                <li class="nav-item active" data-screen="add-product">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Agregar Producto</span>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <button id="logout-btn-add" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Cerrar Sesión</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="mobile-menu-btn" id="mobile-menu-btn-add">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <h1 class="page-title" id="form-title">Agregar Producto</h1>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <span class="user-name">Usuario</span>
+                </div>
+            </header>
+
+            <div class="form-content">
+                <form id="product-form" class="product-form">
+                    <input type="hidden" id="product-id">
+
+                    <div class="form-group-full">
+                        <label for="product-name">Nombre del Producto *</label>
+                        <input type="text" id="product-name" required placeholder="Ej: Camiseta blanca">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group-half">
+                            <label for="product-category">Categoría *</label>
+                            <select id="product-category" required>
+                                <option value="">Seleccionar categoría</option>
+                                <option value="Ropa">Ropa</option>
+                                <option value="Accesorios">Accesorios</option>
+                                <option value="Electrónica">Electrónica</option>
+                                <option value="Alimentos">Alimentos</option>
+                                <option value="Limpieza">Limpieza</option>
+                                <option value="Otros">Otros</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group-half">
+                            <label for="product-price">Precio Unitario (€) *</label>
+                            <input type="number" id="product-price" step="0.01" min="0" required placeholder="0.00">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group-half">
+                            <label for="product-quantity">Cantidad *</label>
+                            <input type="number" id="product-quantity" min="0" required placeholder="0">
+                        </div>
+
+                        <div class="form-group-half">
+                            <label for="product-min-stock">Stock Mínimo (alerta)</label>
+                            <input type="number" id="product-min-stock" min="1" value="5" placeholder="5">
+                        </div>
+                    </div>
+
+                    <div class="form-group-full">
+                        <label for="product-description">Descripción (opcional)</label>
+                        <textarea id="product-description" rows="4" placeholder="Descripción adicional del producto..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancel-btn">
+                            <i class="fas fa-times"></i>
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-save"></i>
+                            <span id="submit-btn-text">Guardar Producto</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de Confirmación -->
+    <div id="confirm-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Confirmar Eliminación</h3>
+            </div>
+            <div class="modal-body">
+                <p id="modal-message">¿Estás seguro de que deseas eliminar este producto?</p>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" id="modal-cancel">Cancelar</button>
+                <button class="btn-danger" id="modal-confirm">Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Backend API -->
+    <script src="backend/src/product-service.js"></script>
+    <!-- Frontend App -->
+    <script src="js/app.js"></script>
+</body>
+</html>
+

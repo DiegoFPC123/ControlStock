@@ -1,0 +1,1 @@
+{"name":"inventariopro-frontend","version":"1.0.0","description":"Frontend de InventarioPro","main":"index.html","scripts":{"start":"npx live-server","dev":"npx live-server --port=3000"},"license":"MIT"}
